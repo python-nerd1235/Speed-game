@@ -1,5 +1,5 @@
 #speed game
-#v0.4
+#v0.4_A
 #by python-nerd1235
 F_V=0.2
 import pygame
@@ -51,7 +51,7 @@ while running:
         if event.type == pygame.QUIT:
             running = False
     if menu == 2:
-        win.fill((0, 0, 0))
+        win.fill((0, 255, 0))
         #UI
         pygame.draw.rect(win, (255, 255, 255), (0, 450, 500, 50))
         #Player
