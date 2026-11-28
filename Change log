@@ -12,3 +12,6 @@ Added a menu. Later I will make it look pretty.
 ==MAP MAKER LOG==
 v0.1
 Made it.
+
+v0.2
+Fixed a bug where you could place a spike out of bounds. 
