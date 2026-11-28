@@ -5,6 +5,9 @@ Made the first version of Speed Game! My best time is 9, see if you can beat tha
 
 v0.2
 Made loading maps thrugh json files. Added the first map in a json file.
+
+v0.3
+Added a menu. Later I will make it look pretty.
 -----------
 ==MAP MAKER LOG==
 v0.1
