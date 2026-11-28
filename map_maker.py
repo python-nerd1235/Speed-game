@@ -1,5 +1,5 @@
 #speed game level maker.
-#v0.1
+#v0.2
 #by python-nerd1235
 import pygame
 import json
@@ -22,13 +22,14 @@ while run:
     for i in blocks:
         pygame.draw.rect(win, (255, 0, 0), (i[0], i[1], 50, 50))
     box(pos[0],pos[1],win)
+    pygame.draw.rect(win, (255, 255, 255), (0, 450, 500, 50))
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             run = False
         if event.type == pygame.KEYDOWN:
             if event.key == pygame.K_UP and pos[1] >= 50:
                 pos[1] -= 50
-            elif event.key == pygame.K_DOWN and pos[1] <= 400:
+            elif event.key == pygame.K_DOWN and pos[1] <= 350:
                 pos[1] += 50
             elif event.key == pygame.K_RIGHT and pos[0] <= 400:
                 pos[0] += 50
