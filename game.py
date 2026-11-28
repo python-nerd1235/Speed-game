@@ -1,5 +1,5 @@
 #speed game
-#v0.3
+#v0.4
 #by python-nerd1235
 F_V=0.2
 import pygame
@@ -23,8 +23,21 @@ except:
     print("Bad format in level.json")
     sys.exit()
 pygame.init()
+def load_bmp(textures):
+    loded={}
+    for i in textures:
+        print(i)
+        try:loded[i.replace(".bmp", "")]=pygame.image.load(i).convert()
+        except FileNotFoundError:raise TypeError("LOL LOL HEHEHEHEHEHEHE")
+    return loded
 text_font = pygame.font.SysFont('Arial', 15)
 menu_font = pygame.font.SysFont('Arial', 30)
+TEXTURES = ["textures\player.bmp","textures\\flag.bmp", "textures\spike.bmp"]
+win = pygame.display.set_mode((500, 500))
+try:loded = load_bmp(TEXTURES)
+except TypeError:
+    print("Texture not found.")
+    sys.exit()
 running = True
 x=0
 wIn=None
@@ -39,12 +52,17 @@ while running:
             running = False
     if menu == 2:
         win.fill((0, 0, 0))
+        #UI
         pygame.draw.rect(win, (255, 255, 255), (0, 450, 500, 50))
-        pygame.draw.rect(win, (255, 0, 255), (x, y, 50, 50))
-        pygame.draw.rect(win, (0, 255, 0), (end[0], end[1], 50, 50))
+        #Player
+        win.blit(loded["textures\player"], (x, y))
+        #Flag
+        win.blit(loded["textures\\flag"], (end[0], end[1]))
+        #More UI
         text=text_font.render(f'time: {time}', True, (0, 0, 255))
+        #blocks
         for i in blocks:
-            pygame.draw.rect(win, (255, 0, 0), (i[0], i[1], 50, 50))
+            win.blit(loded["textures\\spike"], (i[0], i[1]))
         win.blit(text, (30, 470))
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
